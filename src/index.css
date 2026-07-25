@@ -1,0 +1,88 @@
+@font-face {
+  font-family: 'Rainyhearts';
+  src: url('../font/rainyhearts.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  font-family: 'Rainyhearts', monospace;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ── Player reference unit ──────────────────────────────────
+   All player layout was authored against 100vw of an Electron window whose
+   aspect matches the pixel-art frame (306 x 497). --pw is that reference
+   width. In Electron it stays 100vw, so nothing changes there. */
+:root {
+  --pw: 100vw;
+}
+
+/* ── Web presentation (browser deployment) ──────────────────
+   Added by src/web-bridge.js when running outside Electron. The player keeps
+   its exact design/proportions; the frame is simply scaled to always fit the
+   viewport and centered, so it looks right on phones, tablets and desktops. */
+html.web-player,
+body.web-player {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.web-player {
+  /* clamp the reference width so the full frame always fits on screen */
+  --pw: min(100vw, calc(100vh * 306 / 497));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* matches the Birthday experience's night backdrop for a seamless handoff */
+  background: radial-gradient(120% 90% at 50% 10%, #3a3358 0%, #241f3e 38%, #141128 72%, #0a0814 100%);
+}
+
+body.web-player #root {
+  width: var(--pw);
+  height: calc(var(--pw) * 497 / 306);
+  overflow: hidden;
+  animation: web-player-enter 1s ease both;
+  filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.55));
+}
+
+body.web-player .player {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes web-player-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.web-player #root { animation: none; }
+}
+
+/* Touch ergonomics for the seek / volume interactions */
+.progress-seek,
+.volume-bar-area,
+.volume-hover-zone {
+  touch-action: none;
+}
+
+/* iOS Safari: use the dynamic viewport so the frame isn't cropped by the URL bar */
+@supports (height: 100dvh) {
+  body.web-player {
+    --pw: min(100vw, calc(100dvh * 306 / 497));
+  }
+}

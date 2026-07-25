@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # yt-dlp is Electron-only; skipped automatically in CI (see scripts/install-yt-dlp.cjs)
+  NODE_VERSION = "20"
+
+# Trailing-slash friendly access to the player page
+[[redirects]]
+  from = "/player"
+  to = "/player/"
+  status = 301

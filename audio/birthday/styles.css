@@ -1,0 +1,493 @@
+:root{
+  --blush:#F6D7DB; --blush-deep:#EBB9C2;
+  --cream:#FBF6EF; --cream-warm:#F3E9DC;
+  --champagne:#E6C79C; --champagne-deep:#C9A36B;
+  --rose:#B23A5A; --rose-soft:#D26B83;
+  --purple:#4A3B6B; --purple-deep:#2E2547;
+  --ink:#3A2E33; --ink-soft:#6B5A60;
+  --gold-grad:linear-gradient(135deg,#E6C79C 0%,#F0DBB8 40%,#C9A36B 100%);
+  --shadow-soft:0 18px 50px -20px rgba(74,59,107,.35);
+  --shadow-lift:0 30px 70px -25px rgba(74,59,107,.45);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+html,body{height:100%;overflow:hidden}
+
+body{font-family:'Montserrat',sans-serif;color:var(--ink);background:#1a1426;position:relative;-webkit-font-smoothing:antialiased}
+
+.serif{font-family:'Cormorant Garamond',serif}
+.display{font-family:'Marcellus',serif}
+.hand{font-family:'Dancing Script',cursive}
+
+.scene{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity 1.4s ease, visibility 1.4s ease;z-index:1}
+.scene.active{opacity:1;visibility:visible;z-index:5}
+.scene.scrollable{align-items:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+
+#ambient{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+.btn{position:relative;font-family:'Montserrat',sans-serif;font-weight:400;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;padding:1.05em 2.6em;border-radius:40px;color:var(--ink);background:var(--gold-grad);box-shadow:var(--shadow-soft);transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease, filter .45s ease;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s ease}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:var(--shadow-lift);filter:saturate(1.1)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(-1px) scale(.99)}
+.btn:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+
+/* ───────── ACT 1 ───────── */
+#act1{background:radial-gradient(120% 90% at 50% 10%, #5a4a7a 0%, #3b2f57 38%, #241c38 75%, #1a1426 100%)}
+#act1 .veil{position:absolute;inset:0;background:radial-gradient(closest-side, rgba(230,199,156,.10), transparent 70%)}
+
+.prologue{position:relative;text-align:center;padding:2rem;max-width:620px;z-index:2}
+.prologue .kicker{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1rem,3.4vw,1.4rem);color:var(--champagne);letter-spacing:.05em;opacity:1;transform:translateY(0);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.prologue .kicker.pre{opacity:0;transform:translateY(18px)}
+.prologue h1{font-family:'Dancing Script',cursive;font-weight:600;font-size:clamp(2.6rem,9vw,5rem);line-height:1.05;margin:.4rem 0 2.2rem;color:#fff;text-shadow:0 4px 40px rgba(178,58,90,.4);opacity:1;transform:translateY(0);transition:opacity 1.3s ease,transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.prologue h1.pre{opacity:0;transform:translateY(22px)}
+
+.tap-ring{position:relative;display:inline-flex;align-items:center;justify-content:center;width:168px;height:168px;border-radius:50%;opacity:1;transform:scale(1);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.34,1.56,.64,1)}
+.tap-ring.pre{opacity:0;transform:scale(.85)}
+.tap-ring::before,.tap-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(230,199,156,.55);animation:pulseRing 3.2s ease-out infinite}
+.tap-ring::after{animation-delay:1.6s}
+
+@keyframes pulseRing{0%{transform:scale(.75);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+.tap-core{width:118px;height:118px;border-radius:50%;background:var(--gold-grad);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Marcellus',serif;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);box-shadow:0 12px 40px -10px rgba(230,199,156,.6), inset 0 1px 4px rgba(255,255,255,.6);transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease}
+.tap-ring:hover .tap-core{transform:scale(1.07)}
+.tap-ring:active .tap-core{transform:scale(.96)}
+
+.curtain{position:fixed;top:0;bottom:0;width:51%;z-index:60;background:linear-gradient(90deg,#2a2140,#3a2e57);transition:transform 1.5s cubic-bezier(.76,0,.24,1);pointer-events:none;transform:translateX(-101%)}
+.curtain.l{left:0;box-shadow:14px 0 50px rgba(0,0,0,.4)}
+.curtain.r{right:0;box-shadow:-14px 0 50px rgba(0,0,0,.4);transform:translateX(101%)}
+.curtain.closed.l{transform:translateX(0)}
+.curtain.closed.r{transform:translateX(0)}
+.curtain.open.l{transform:translateX(-101%)}
+.curtain.open.r{transform:translateX(101%)}
+
+/* ───────── ACT 2 ───────── */
+#act2{background:radial-gradient(ellipse at 50% 18%, #3a3358 0%, #241f3e 38%, #141128 72%, #0a0814 100%)}
+#cake-canvas{position:absolute;inset:0;z-index:1}
+#cake-gif-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;display:block;line-height:0;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
+#cake-gif{display:block;width:min(64vw,340px);height:auto;image-rendering:pixelated;image-rendering:crisp-edges;opacity:0;transform:translateY(18px) scale(.96);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.9,.25,1)}
+#cake-gif.show{opacity:1;transform:translateY(0) scale(1)}
+#fx-canvas{position:absolute;inset:0;z-index:5;pointer-events:none}
+
+/* ===== Shooting stars — only shown in Act 2, behind the cake ===== */
+.night{position:absolute;inset:0;width:100%;height:100%;transform:rotateZ(45deg);z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease}
+#act2.stars-on .night{opacity:1}
+.shooting_star{position:absolute;left:50%;top:50%;height:3px;background:linear-gradient(-45deg,#9db9ff,rgba(0,0,255,0));border-radius:999px;filter:drop-shadow(0 0 10px #8fb2ff);-webkit-animation:tail 3000ms ease-in-out infinite,shooting 3000ms ease-in-out infinite;animation:tail 3000ms ease-in-out infinite,shooting 3000ms ease-in-out infinite}
+.shooting_star::before,.shooting_star::after{content:"";position:absolute;top:calc(50% - 1.5px);right:0;height:3px;background:linear-gradient(-45deg,rgba(0,0,255,0),#9db9ff,rgba(0,0,255,0));border-radius:100%;transform:translateX(50%) rotateZ(45deg);-webkit-animation:shining 3000ms ease-in-out infinite;animation:shining 3000ms ease-in-out infinite}
+.shooting_star::after{transform:translateX(50%) rotateZ(-45deg)}
+.shooting_star:nth-child(1){top:calc(50% - -149px);left:calc(50% - 286px);animation-delay:9871ms}
+.shooting_star:nth-child(1)::before,.shooting_star:nth-child(1)::after{animation-delay:9871ms}
+.shooting_star:nth-child(2){top:calc(50% - 197px);left:calc(50% - 33px);animation-delay:9633ms}
+.shooting_star:nth-child(2)::before,.shooting_star:nth-child(2)::after{animation-delay:9633ms}
+.shooting_star:nth-child(3){top:calc(50% - -126px);left:calc(50% - 44px);animation-delay:1100ms}
+.shooting_star:nth-child(3)::before,.shooting_star:nth-child(3)::after{animation-delay:1100ms}
+.shooting_star:nth-child(4){top:calc(50% - 120px);left:calc(50% - 206px);animation-delay:491ms}
+.shooting_star:nth-child(4)::before,.shooting_star:nth-child(4)::after{animation-delay:491ms}
+.shooting_star:nth-child(5){top:calc(50% - -51px);left:calc(50% - 139px);animation-delay:3383ms}
+.shooting_star:nth-child(5)::before,.shooting_star:nth-child(5)::after{animation-delay:3383ms}
+.shooting_star:nth-child(6){top:calc(50% - -163px);left:calc(50% - 105px);animation-delay:4467ms}
+.shooting_star:nth-child(6)::before,.shooting_star:nth-child(6)::after{animation-delay:4467ms}
+.shooting_star:nth-child(7){top:calc(50% - 90px);left:calc(50% - 284px);animation-delay:5832ms}
+.shooting_star:nth-child(7)::before,.shooting_star:nth-child(7)::after{animation-delay:5832ms}
+.shooting_star:nth-child(8){top:calc(50% - -102px);left:calc(50% - 295px);animation-delay:9046ms}
+.shooting_star:nth-child(8)::before,.shooting_star:nth-child(8)::after{animation-delay:9046ms}
+.shooting_star:nth-child(9){top:calc(50% - 184px);left:calc(50% - 121px);animation-delay:513ms}
+.shooting_star:nth-child(9)::before,.shooting_star:nth-child(9)::after{animation-delay:513ms}
+.shooting_star:nth-child(10){top:calc(50% - 133px);left:calc(50% - 26px);animation-delay:7534ms}
+.shooting_star:nth-child(10)::before,.shooting_star:nth-child(10)::after{animation-delay:7534ms}
+.shooting_star:nth-child(11){top:calc(50% - -74px);left:calc(50% - 242px);animation-delay:5191ms}
+.shooting_star:nth-child(11)::before,.shooting_star:nth-child(11)::after{animation-delay:5191ms}
+.shooting_star:nth-child(12){top:calc(50% - -44px);left:calc(50% - 35px);animation-delay:3530ms}
+.shooting_star:nth-child(12)::before,.shooting_star:nth-child(12)::after{animation-delay:3530ms}
+.shooting_star:nth-child(13){top:calc(50% - 173px);left:calc(50% - 59px);animation-delay:4041ms}
+.shooting_star:nth-child(13)::before,.shooting_star:nth-child(13)::after{animation-delay:4041ms}
+.shooting_star:nth-child(14){top:calc(50% - -118px);left:calc(50% - 245px);animation-delay:7443ms}
+.shooting_star:nth-child(14)::before,.shooting_star:nth-child(14)::after{animation-delay:7443ms}
+.shooting_star:nth-child(15){top:calc(50% - 168px);left:calc(50% - 22px);animation-delay:159ms}
+.shooting_star:nth-child(15)::before,.shooting_star:nth-child(15)::after{animation-delay:159ms}
+.shooting_star:nth-child(16){top:calc(50% - 61px);left:calc(50% - 170px);animation-delay:9359ms}
+.shooting_star:nth-child(16)::before,.shooting_star:nth-child(16)::after{animation-delay:9359ms}
+.shooting_star:nth-child(17){top:calc(50% - -55px);left:calc(50% - 58px);animation-delay:7741ms}
+.shooting_star:nth-child(17)::before,.shooting_star:nth-child(17)::after{animation-delay:7741ms}
+.shooting_star:nth-child(18){top:calc(50% - -19px);left:calc(50% - 201px);animation-delay:7834ms}
+.shooting_star:nth-child(18)::before,.shooting_star:nth-child(18)::after{animation-delay:7834ms}
+.shooting_star:nth-child(19){top:calc(50% - -124px);left:calc(50% - 115px);animation-delay:8908ms}
+.shooting_star:nth-child(19)::before,.shooting_star:nth-child(19)::after{animation-delay:8908ms}
+.shooting_star:nth-child(20){top:calc(50% - -106px);left:calc(50% - 171px);animation-delay:3898ms}
+.shooting_star:nth-child(20)::before,.shooting_star:nth-child(20)::after{animation-delay:3898ms}
+@keyframes tail{0%{width:0}30%{width:160px}100%{width:0}}
+@keyframes shining{0%{width:0}50%{width:45px}100%{width:0}}
+@keyframes shooting{0%{transform:translateX(0)}100%{transform:translateX(420px)}}
+
+.name-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(4rem,22vw,15rem);color:rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;z-index:2;opacity:0;transition:opacity 2s ease}
+.name-bg.show{opacity:1}
+
+.act2-top{position:absolute;top:clamp(1.5rem,7vh,4.5rem);left:0;right:0;text-align:center;z-index:3;padding:0 1rem}
+.act2-top .greet{font-family:'Marcellus',serif;font-size:clamp(1.4rem,5vw,2.6rem);color:var(--cream);letter-spacing:.04em;opacity:0;transform:translateY(-14px);transition:opacity 1.4s ease,transform 1.4s ease}
+.act2-top .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(.95rem,3.4vw,1.4rem);color:var(--champagne);margin-top:.3rem;opacity:0;transform:translateY(-10px);transition:opacity 1.4s ease .3s,transform 1.4s ease .3s}
+.act2-top .greet.show,.act2-top .sub.show{opacity:1;transform:translateY(0)}
+
+.act2-bottom{position:absolute;bottom:clamp(2rem,9vh,5rem);left:0;right:0;text-align:center;z-index:4;display:flex;flex-direction:column;align-items:center;gap:1rem}
+
+.wish-btn{animation:wishPulse 2.6s ease-in-out infinite}
+@keyframes wishPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+#story-btn{opacity:0;transform:translateY(18px);display:none;transition:opacity 1.2s ease,transform 1.2s ease}
+#story-btn.show{opacity:1;transform:translateY(0)}
+
+/* ───────── ACT 3 · SCRAPBOOK ───────── */
+#act3{background:
+  radial-gradient(80% 60% at 20% 10%, rgba(246,221,210,.7), transparent 60%),
+  radial-gradient(70% 60% at 90% 30%, rgba(239,217,221,.6), transparent 60%),
+  radial-gradient(90% 70% at 50% 100%, rgba(243,228,210,.8), transparent 60%),
+  linear-gradient(160deg,#F6EEE2 0%, #F4E6DF 45%, #EFDCD9 100%);
+  color:var(--ink)}
+#act3::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+
+.book-wrap{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:clamp(3.5rem,9vh,7rem) clamp(1.2rem,5vw,3rem) 4rem}
+
+.scrapbook-quote{position:relative;z-index:4;text-align:center;font-family:'Dancing Script',cursive;font-weight:600;font-size:clamp(2rem,6.5vw,3.6rem);line-height:1.25;color:var(--rose);max-width:22ch;margin:0 auto clamp(2.5rem,7vh,4.5rem);text-shadow:0 2px 18px rgba(178,58,90,.18)}
+
+.masonry{position:relative;z-index:2;columns:3;column-gap:clamp(1rem,2.6vw,2rem)}
+@media(max-width:880px){.masonry{columns:2}}
+@media(max-width:540px){.masonry{columns:1;max-width:330px;margin:0 auto}}
+
+.polaroid{break-inside:avoid;margin:0 0 clamp(1rem,2.6vw,2rem);background:#fff;padding:14px 14px 18px;border-radius:3px;box-shadow:0 14px 34px -16px rgba(74,59,107,.4);cursor:pointer;position:relative;display:block;width:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .55s ease}
+.polaroid:nth-child(3n){transform:rotate(-2.2deg)}
+.polaroid:nth-child(3n+1){transform:rotate(1.6deg)}
+.polaroid:nth-child(3n+2){transform:rotate(-.8deg)}
+.polaroid:hover{transform:translateY(-10px) rotate(0deg) scale(1.02);box-shadow:0 28px 54px -20px rgba(74,59,107,.5);z-index:3}
+.polaroid:focus-visible{outline:2px solid var(--rose);outline-offset:5px}
+
+.pola-photo{position:relative;width:100%;border-radius:2px;overflow:hidden;aspect-ratio:var(--ar,4/5);background:#efe6dc}
+.pola-photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.pola-photo .ph-empty{flex-direction:column;gap:.5rem;background:linear-gradient(150deg,#f3e7dc,#ecd9d4)}
+.pola-photo .ph-empty span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.85rem;color:rgba(120,90,80,.6)}
+
+/* ───────── ACT 3 · SCRAPBOOK BOARD — faithful copy of file 2 (scoped to #act3) ───────── */
+/* The board is now FULLY FLUID: it keeps the 900×800 aspect ratio and every
+   element inside is positioned in % (or cqw = % of board width) so the exact
+   same arrangement scales to any screen — phone, tablet, or desktop. */
+#act3 .scrap-board-wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:center;
+  overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:0 0 1rem;margin:0 auto}
+
+/* THE BOARD — fluid width, fixed aspect ratio, acts as a container so inner
+   details can size in cqw (1cqw = 1% of the board's width). */
+#act3 .board{position:relative;width:min(900px,100%);max-width:900px;aspect-ratio:900 / 800;height:auto;
+  container-type:inline-size;
+  background-color:#d4c4a8;
+  background-image:url('https://images.unsplash.com/photo-1603484477859-abe6a73f9366?q=80&w=1600&auto=format&fit=crop');
+  background-size:cover;background-position:center;
+  border:2px solid #b8a88a;border-radius:4px;
+  box-shadow:inset 0 0 50px rgba(100,80,50,.2),0 8px 40px rgba(0,0,0,.35)}
+
+/* paper strips & grid paper (fluid: % of board) */
+#act3 .paper-strip{position:absolute;background:#f5f0e8;opacity:.75;z-index:1}
+#act3 .paper-strip.left{left:-1.111%;top:10%;width:12.222%;height:52.5%;transform:rotate(-2deg);
+  background:repeating-linear-gradient(180deg,#f5f0e8 0,#f5f0e8 14px,#ece7df 14px,#ece7df 15px);
+  clip-path:polygon(0 0,100% 3%,95% 98%,0 100%)}
+#act3 .paper-strip.right{right:-0.556%;top:6.25%;width:9.444%;height:42.5%;transform:rotate(1.5deg);opacity:.6;
+  background:repeating-linear-gradient(180deg,#f0ebe2 0,#f0ebe2 14px,#e5dfd6 14px,#e5dfd6 15px);
+  clip-path:polygon(5% 0,100% 0,100% 100%,0 97%)}
+#act3 .grid-paper{position:absolute;right:4.444%;bottom:10%;width:13.333%;height:17.5%;z-index:2;
+  background-image:linear-gradient(#a0c0d0 1px,transparent 1px),linear-gradient(90deg,#a0c0d0 1px,transparent 1px);
+  background-size:15px 15px;background-color:#e8f4f8;opacity:.8;transform:rotate(6deg);
+  clip-path:polygon(0 0,100% 4%,96% 100%,2% 96%);box-shadow:1px 2px 8px rgba(0,0,0,.1)}
+
+/* decorative PNG stickers (fluid) */
+#act3 #board .sticker{position:absolute;z-index:12;pointer-events:none;mix-blend-mode:darken;
+  opacity:.85;filter:contrast(1.15) brightness(1.05)}
+#act3 .sticker-1{width:15.556%;top:2.5%;left:2.222%;transform:rotate(-15deg)}
+#act3 .sticker-2{width:17.778%;bottom:5%;left:4.444%;transform:rotate(20deg)}
+#act3 .sticker-3{width:14.444%;top:40%;right:4.444%;transform:rotate(10deg)}
+
+/* photo cards (fluid: padding in cqw so the white border scales with the board) */
+#act3 .photo-card{position:absolute;background:#fff;padding:1.111cqw 1.111cqw 3.889cqw;z-index:5;
+  box-shadow:2px 4px 18px rgba(0,0,0,.28),0 1px 3px rgba(0,0,0,.15);
+  display:flex;flex-direction:column;cursor:pointer;transition:transform .3s,z-index .3s}
+#act3 .photo-card:hover{z-index:15}
+#act3 .scrapbook-photo{width:100%;height:100%;min-height:0;object-fit:cover;
+  filter:sepia(.2) contrast(1.1);background:#e0d8c8;border:1px solid #d4c4a8}
+
+/* exact card positions/rotations from file 2 — now in % of the board */
+#act3 #card1{left:8.889%;top:7.5%;width:24.444%;height:32.5%;--rotation:-4deg}
+#act3 #card2{right:10%;top:8.75%;width:20%;height:30%;--rotation:5deg}
+#act3 #card3{left:37.778%;top:27.5%;width:22.222%;height:35%;--rotation:-2deg}
+#act3 #card4{left:11.111%;top:50%;width:21.111%;height:27.5%;--rotation:3deg}
+#act3 #card5{right:8.889%;bottom:10%;width:26.667%;height:25%;--rotation:-5deg}
+
+/* tape (fluid: cqw) */
+#act3 .tape{position:absolute;border-radius:2px;z-index:8;box-shadow:0 1px 3px rgba(0,0,0,.2);backdrop-filter:blur(2px);pointer-events:none}
+#act3 .tape-1{left:50%;top:-1.111cqw;width:8.889cqw;height:2.778cqw;transform:translateX(-50%) rotate(-3deg);background:rgba(230,215,190,.85);z-index:20}
+#act3 .tape-2{left:-1.111cqw;top:2.222cqw;width:4.444cqw;height:2cqw;transform:rotate(45deg);background:rgba(220,200,180,.8);z-index:20}
+#act3 .tape-3{right:-1.667cqw;bottom:2.222cqw;width:5.556cqw;height:2.222cqw;transform:rotate(-35deg);background:rgba(240,230,210,.75);z-index:20}
+
+/* film frame variant (fluid) */
+#act3 .film-frame{padding:2.222cqw 1.111cqw;background:#111;border:2px solid #333;box-shadow:2px 4px 18px rgba(0,0,0,.4)}
+#act3 .film-frame .scrapbook-photo{border:none}
+#act3 .film-holes{position:absolute;left:0;right:0;height:1.667cqw;display:flex;justify-content:space-around;padding:0 5px;z-index:10}
+#act3 .film-holes.top{top:2px}
+#act3 .film-holes.bottom{bottom:2px}
+#act3 .film-hole{width:1.111cqw;height:0.889cqw;background:#d4c4a8;border-radius:2px}
+
+/* float animation (preserves each card's rotation) */
+#act3 .float{animation:scrapFloat 6s ease-in-out infinite}
+@keyframes scrapFloat{0%{transform:translateY(0) rotate(var(--rotation,0deg))}50%{transform:translateY(-8px) rotate(var(--rotation,0deg))}100%{transform:translateY(0) rotate(var(--rotation,0deg))}}
+
+/* The board is fully fluid (width:min(900px,100%) + aspect-ratio + %/cqw
+   children), so it shows the identical arrangement at every screen width with
+   no scaling tricks. A little top spacing keeps it clear of the quote above. */
+#act3 .scrap-board-wrap{margin-top:.5rem}
+
+/* tiny date ribbon overlaid on each photo (only text that remains) */
+.date-ribbon{position:absolute;left:10px;bottom:10px;z-index:2;font-family:'Montserrat',sans-serif;font-weight:400;letter-spacing:.16em;text-transform:uppercase;font-size:.55rem;color:#fff;background:rgba(58,46,51,.55);backdrop-filter:blur(3px);padding:.35em .7em;border-radius:30px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+
+/* stickers scattered over the page */
+.stickers{position:absolute;inset:0;z-index:3;pointer-events:none}
+.sticker{position:absolute;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(74,59,107,.3));opacity:.95}
+
+/* reserved blank area for your own hand-placed stickers */
+.my-sticker-space{position:relative;z-index:4;width:100%;max-width:680px;min-height:clamp(160px,28vh,300px);margin:clamp(2.5rem,7vh,4.5rem) auto 0;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;padding:1.2rem}
+.my-sticker-space img{max-width:120px;height:auto;filter:drop-shadow(0 8px 14px rgba(74,59,107,.3))}
+
+.book-foot{position:relative;z-index:4;text-align:center;margin-top:clamp(3rem,8vh,5rem)}
+.book-foot .scroll-cue{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--ink-soft);font-size:1.1rem}
+.book-foot .arrow{display:block;margin:1rem auto 0;width:26px;height:26px;border-right:1.5px solid var(--rose);border-bottom:1.5px solid var(--rose);transform:rotate(45deg);animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(5px,5px)}}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ✦ YOUR UPLOADED COLLAGE TEMPLATES (kraft · blue floral · vinyl)
+   Each board shows ONE of your collage images as the background, at its real
+   736:1308 portrait shape. Photo slots are positioned over the empty boxes;
+   .tpl-photo fills its slot edge-to-edge via object-fit:cover.
+   ═══════════════════════════════════════════════════════════════════════ */
+#act3 .tpl-board-wrap{position:relative;z-index:2;width:100%;display:flex;justify-content:center;
+  overflow-x:hidden;padding:0 0 1rem;margin:clamp(2.5rem,7vh,4.5rem) auto 0}
+
+/* the collage board: real image aspect ratio (736 x 1308), responsive width */
+#act3 .tpl-board{position:relative;width:min(440px,86vw);aspect-ratio:736 / 1308;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  border-radius:8px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.45)}
+
+/* a photo slot sits exactly over one empty box in the collage */
+#act3 .tpl-slot{position:absolute;overflow:hidden;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;background:transparent;z-index:5}
+#act3 .tpl-photo{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:2}
+
+/* empty state: hide the (src-less) img, show a faint centred hint */
+#act3 .tpl-photo[src=""],#act3 .tpl-photo:not([src]){display:none}
+#act3 .tpl-empty{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(.7rem,2.4vw,.95rem);
+  letter-spacing:.05em;color:rgba(255,255,255,.6);
+  background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.3)}
+/* once a real photo is set, drop the hint entirely */
+#act3 .tpl-slot:has(.tpl-photo[src]:not([src=""])) .tpl-empty{display:none}
+
+/* ───────── LIGHTBOX (flip photo) ───────── */
+#lightbox{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(46,37,71,.78);backdrop-filter:blur(8px);opacity:0;transition:opacity .5s ease;padding:1.5rem}
+#lightbox.show{display:flex;opacity:1}
+
+.flip-card{width:min(86vw,360px);aspect-ratio:4/5;perspective:1600px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.flip-inner.flipped{transform:rotateY(180deg)}
+
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;overflow:hidden;background:#fff;padding:16px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+
+.flip-front .pf{position:absolute;inset:16px;border-radius:3px;overflow:hidden}
+
+.flip-back{transform:rotateY(180deg);background:linear-gradient(160deg,#FBF6EF,#F3E4E0);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.2rem}
+.flip-back .secret-label{font-family:'Montserrat';font-weight:400;letter-spacing:.28em;text-transform:uppercase;font-size:.6rem;color:var(--champagne-deep);margin-bottom:1rem}
+.flip-back .secret-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.15rem,4vw,1.5rem);line-height:1.5;color:var(--ink)}
+.flip-back .heart{margin-top:1.4rem;color:var(--rose);font-size:1.3rem}
+
+.lb-hint{position:absolute;bottom:max(1.4rem,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem}
+
+.lb-close{position:absolute;top:1.4rem;right:1.6rem;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:transform .4s ease,background .4s ease}
+.lb-close:hover{transform:rotate(90deg) scale(1.1);background:rgba(255,255,255,.26)}
+
+/* ───────── ACT 4 · ENVELOPE + LETTER ───────── */
+#act4{background:radial-gradient(120% 100% at 50% 0%, #4a3b6b 0%, #342a52 45%, #221b39 80%, #160f26 100%)}
+#letter-fx{position:absolute;inset:0;z-index:1;pointer-events:none}
+
+.letter-stage{position:relative;z-index:3;width:100%;max-width:680px;padding:clamp(3rem,8vh,6rem) 1.4rem;text-align:center;margin:0 auto}
+
+.envelope{position:relative;width:min(78vw,360px);height:min(52vw,240px);margin:0 auto;cursor:pointer;opacity:0;transform:translateY(-120px) scale(.9);transition:transform .6s ease, box-shadow .6s ease, opacity .6s ease}
+.envelope.in{opacity:1;transform:translateY(0) scale(1)}
+.envelope.in:hover{transform:translateY(-6px) scale(1.02)}
+
+/* richer body with golden shimmer sweep */
+.env-body{position:absolute;inset:0;background:linear-gradient(160deg,#F8EAD2 0%,#ECD2AE 48%,#D9B27F 100%);border-radius:10px;box-shadow:var(--shadow-lift)}
+.env-body::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(120deg,transparent 35%,rgba(255,248,224,.75) 50%,transparent 65%);background-size:260% 100%;animation:shimmer 5s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes shimmer{0%{background-position:140% 0}55%,100%{background-position:-60% 0}}
+
+.env-flap{position:absolute;top:0;left:0;width:100%;height:58%;background:linear-gradient(160deg,#EFD9B6,#D9B98C);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease;z-index:3;border-radius:10px 10px 0 0;box-shadow:inset 0 1px 2px rgba(255,255,255,.4)}
+
+.env-pocket{position:absolute;bottom:0;left:0;width:100%;height:60%;background:linear-gradient(20deg,#F2DEBE,#E2C49C);clip-path:polygon(0 100%,50% 8%,100% 100%);z-index:2}
+
+.env-letter-peek{position:absolute;top:8%;left:6%;width:88%;height:80%;background:#FBF6EF;border-radius:4px;z-index:1;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+
+.wax{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #d2607c, #9c2845 60%, #7c1c37);z-index:5;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(124,28,55,.5), inset 0 2px 6px rgba(255,255,255,.25);font-family:'Dancing Script',cursive;font-weight:700;color:rgba(255,255,255,.85);font-size:1.5rem;transition:transform .5s ease,opacity .3s ease}
+.wax::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.envelope.in:hover .wax{transform:translate(-50%,-50%) scale(1.06)}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .wax{opacity:0}
+
+.env-prompt{margin-top:1.6rem;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--champagne);font-size:1.1rem;opacity:0;transition:opacity 1s ease}
+.env-prompt.show{opacity:1}
+
+.letter-paper{position:relative;max-width:560px;margin:0 auto;background:linear-gradient(170deg,#FCF8F1,#F6ECDC);border-radius:6px;padding:0 clamp(2rem,6vw,3.4rem);text-align:left;box-shadow:var(--shadow-lift), inset 0 0 60px rgba(201,163,107,.08);max-height:0;opacity:0;overflow:hidden;transition:max-height 1.4s cubic-bezier(.6,0,.2,1), opacity 1.2s ease, padding 1.4s ease}
+.letter-paper.open{max-height:1800px;opacity:1;padding:clamp(2rem,6vw,3.4rem)}
+
+.crease{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(122,90,60,.18),transparent);pointer-events:none}
+.crease.c1{top:33%}
+.crease.c2{top:66%}
+
+.letter-paper .to{font-family:'Dancing Script',cursive;font-weight:600;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--rose);margin-bottom:1.2rem}
+.letter-paper p{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,3.4vw,1.28rem);line-height:1.85;color:var(--ink);margin-bottom:1.1rem}
+.letter-paper .sign{font-family:'Dancing Script',cursive;font-weight:600;font-size:clamp(1.6rem,5vw,2.2rem);color:var(--purple);margin-top:1.6rem}
+.letter-paper .date{font-family:'Montserrat';font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:.62rem;color:var(--champagne-deep);margin-top:.6rem}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease, transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.001s!important}}
+
+/* ══ Continue → Cupid Music Player (integration) ══
+   The button reuses the existing .btn look. It stays hidden until the
+   envelope/letter animation has finished, then fades up into view. */
+.continue-btn{
+  display:block;
+  margin:2.6rem auto 0;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(18px);
+  transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.8,.2,1);
+}
+.continue-btn.show{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ✦ BOUQUET SCENE — between Act 2 (cake) and Act 3 (scrapbook) ✦
+   Self-contained: every rule below is scoped to #act-bouquet / .bouquet-*
+   so nothing else on the page is affected.
+   Sizing is fully fluid — the frame flexes into whatever vertical space is
+   left over, and the GIF uses object-fit:contain so it can never crop,
+   overflow or force a scrollbar on any phone, tablet or desktop.
+   ══════════════════════════════════════════════════════════════════════════*/
+#act-bouquet{
+  background:radial-gradient(ellipse at 50% 20%, #3f3560 0%, #2a2246 40%, #181330 74%, #0d0a1c 100%);
+  align-items:center;justify-content:center;
+  overflow:hidden;
+  padding:calc(env(safe-area-inset-top,0px) + clamp(1rem,4vh,2.5rem))
+          clamp(1rem,5vw,2rem)
+          calc(env(safe-area-inset-bottom,0px) + clamp(1rem,4vh,2.5rem));
+}
+
+.bouquet-stage{
+  position:relative;z-index:3;
+  width:100%;max-width:640px;height:100%;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(.5rem,2.4vh,1.5rem);
+  text-align:center;
+}
+
+/* — the little line above the flowers — */
+.bouquet-kicker{
+  flex:0 0 auto;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:clamp(.95rem,3.4vw,1.4rem);
+  letter-spacing:.06em;color:var(--champagne);
+  opacity:0;transform:translateY(14px);
+  transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+.bouquet-kicker.show{opacity:1;transform:translateY(0)}
+
+/* — the flexible box the bouquet lives in — */
+.bouquet-frame{
+  position:relative;
+  flex:1 1 auto;min-height:0;          /* lets it shrink on short screens */
+  width:min(86vw,430px);max-width:100%;
+  max-height:min(60vh,560px);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* soft warm halo behind the flowers */
+.bouquet-glow{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:96%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(246,215,219,.20) 0%,rgba(230,199,156,.13) 42%,transparent 70%);
+  opacity:0;transition:opacity 1.6s ease;
+  animation:bqGlow 6.5s ease-in-out infinite;
+}
+#act-bouquet.active .bouquet-glow{opacity:1}
+@keyframes bqGlow{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+
+#bouquet-gif{
+  position:relative;z-index:2;
+  width:100%;height:100%;
+  object-fit:contain;object-position:center;
+  display:block;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.42));
+  opacity:0;transform:translateY(20px) scale(.94);
+  transition:opacity 1.3s ease,transform 1.4s cubic-bezier(.2,.9,.25,1);
+}
+#bouquet-gif.show{opacity:1;transform:translateY(0) scale(1);animation:bqSway 7s ease-in-out 1.4s infinite}
+@keyframes bqSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* — the handwritten line under the flowers — */
+.bouquet-note{
+  flex:0 0 auto;
+  font-family:'Dancing Script',cursive;font-weight:600;
+  font-size:clamp(1.15rem,4.6vw,1.85rem);line-height:1.35;
+  color:var(--blush);max-width:24ch;margin:0 auto;
+  text-shadow:0 2px 18px rgba(178,58,90,.25);
+  opacity:0;transform:translateY(14px);
+  transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1);
+}
+.bouquet-note.show{opacity:1;transform:translateY(0)}
+
+/* — continue button (reuses the existing .btn look) — */
+.bouquet-btn{
+  flex:0 0 auto;
+  margin-top:clamp(.2rem,1.6vh,.8rem);
+  opacity:0;pointer-events:none;transform:translateY(18px);
+  transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1),
+             box-shadow .45s ease,filter .45s ease;
+}
+.bouquet-btn.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.bouquet-btn.show:hover{transform:translateY(-4px) scale(1.04)}
+.bouquet-btn.show:active{transform:translateY(-1px) scale(.99)}
+
+/* ── small phones (portrait) ───────────────────────────────────────────── */
+@media (max-width:420px){
+  .bouquet-frame{width:min(90vw,360px);max-height:52vh}
+  .bouquet-note{max-width:20ch}
+}
+
+/* ── short / landscape screens: shrink the art, keep everything on screen ─ */
+@media (orientation:landscape) and (max-height:600px){
+  .bouquet-stage{gap:.45rem}
+  .bouquet-frame{max-height:46vh;width:min(52vw,320px)}
+  .bouquet-kicker{font-size:.9rem}
+  .bouquet-note{font-size:1.05rem;max-width:34ch}
+  .bouquet-btn{padding:.8em 2em;font-size:.64rem;margin-top:.2rem}
+}
+@media (max-height:430px){
+  .bouquet-kicker{display:none}
+  .bouquet-frame{max-height:42vh}
+}
+
+/* ── big desktop screens: a touch more presence ────────────────────────── */
+@media (min-width:1100px) and (min-height:820px){
+  .bouquet-frame{width:min(38vw,470px);max-height:min(58vh,600px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #bouquet-gif.show,.bouquet-glow{animation:none!important}
+}
